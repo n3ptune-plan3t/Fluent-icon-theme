@@ -1,5 +1,6 @@
 <svg width="64" height="64" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
  <defs>
+  <style id="current-color-scheme" type="text/css">.ColorScheme-Highlight { color:#198ee6; }</style>
   <linearGradient id="j" x1="17.635" x2="17.635" y1="9.8457" y2="32.002" gradientTransform="translate(11.85,10)" gradientUnits="userSpaceOnUse">
    <stop stop-color="#fccec0" offset="0"/>
    <stop stop-color="#c98350" offset="1"/>
@@ -20,7 +21,7 @@
   <linearGradient id="linearGradient9" x1="3.717" x2="14.542" y1="2.9659" y2="13.369" gradientUnits="userSpaceOnUse" xlink:href="#linearGradient22"/>
  </defs>
  <g transform="scale(3.7796)">
-  <rect x=".529" y="2.381" width="15.875" height="12.171" rx=".52931" ry=".52931" fill="#198ee6"/>
+  <rect x=".529" y="2.381" width="15.875" height="12.171" rx=".52931" ry=".52931" class="ColorScheme-Highlight" fill="currentColor"/>
   <rect x=".529" y="2.381" width="15.875" height="12.171" rx=".52931" ry=".52931" fill="url(#linearGradient9)" opacity=".15" style="mix-blend-mode:overlay;paint-order:stroke markers fill"/>
   <path transform="scale(.26458)" d="m4 9c-1.1083 0-2 0.89168-2 2v2h60v-2c0-1.1083-0.89168-2-2-2z" fill="#000000" opacity=".15" style="paint-order:stroke markers fill"/>
   <g transform="matrix(.031249 0 0 .031249 4.7872 18.52)">
@@ -32,7 +33,7 @@
    <path d="m10.583-127 32.808-115.36 182.3 115.36z" fill="url(#linearGradient873)"/>
    <path transform="scale(.26458)" d="m480-716.04v236.04h40v-210.72z" fill="url(#linearGradient893)" opacity=".35"/>
   </g>
-  <rect x="1.3229" y="4.2333" width="14.287" height="9.5248" rx=".52916" ry=".52916" fill="#198ee6"/>
+  <rect x="1.3229" y="4.2333" width="14.287" height="9.5248" rx=".52916" ry=".52916" class="ColorScheme-Highlight" fill="currentColor"/>
   <rect x="1.5875" y="2.64" width="1.0583" height=".52918" ry=".26459" fill="#000000" opacity=".35" style="paint-order:stroke markers fill"/>
   <rect x="7.1437" y="2.64" width="2.6458" height=".52918" ry=".26459" fill="#000000" opacity=".35" style="paint-order:stroke markers fill"/>
   <rect x="15.081" y="2.64" width=".52917" height=".52918" ry=".26459" fill="#000000" opacity=".35" style="paint-order:stroke markers fill"/>

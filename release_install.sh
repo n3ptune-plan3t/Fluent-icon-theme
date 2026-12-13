@@ -19,6 +19,7 @@ Usage: $0 [OPTION] | [COLOR VARIANTS]...
 
 OPTIONS:
   -a, --all                Install all color folder versions
+  -c, --colorscheme        Install plasma colorscheme folder version
   -d, --dest               Specify theme destination directory (Default: $HOME/.local/share/icons)
   -n, --name               Specify theme name (Default: Fluent)
   -h, --help               Show this help
@@ -46,6 +47,16 @@ safe_sed_replace() {
   shopt -u nullglob
   [ "${#files[@]}" -eq 0 ] && return 0
   sed -i "s/${from//\//\\/}/${to//\//\\/}/g" "${files[@]}"
+}
+
+# Replace ColorScheme-Highlight currentColor in-place (ignore if no match)
+safe_sed_highlight_replace() {
+  local to="$1" pattern="$2"
+  shopt -s nullglob
+  local files=( $pattern )
+  shopt -u nullglob
+  [ "${#files[@]}" -eq 0 ] && return 0
+  sed -i "/ColorScheme-Highlight/s/currentColor/${to//\//\\/}/g" "${files[@]}"
 }
 
 install_theme() {
@@ -98,6 +109,9 @@ install_theme() {
 
     if [[ -n "${colorprefix}" ]]; then
       for sub in apps places; do
+        if [[ "${colorscheme}" != "true" ]]; then
+          safe_sed_highlight_replace "${theme_color}"                            "${THEME_DIR}/scalable/${sub}/*.svg"
+        fi
         safe_sed_replace "#198ee6" "${theme_color}"                              "${THEME_DIR}/scalable/${sub}/*.svg"
       done
     fi
@@ -195,10 +209,16 @@ install_theme() {
   gtk-update-icon-cache "${THEME_DIR}"
 }
 
+colorscheme="false"
+
 while [ $# -gt 0 ]; do
   case "${1}" in
     -a|--all)
       colors=("${COLOR_VARIANTS[@]}")
+      ;;
+    -c|--colorscheme)
+      colorscheme="true"
+      echo "Folder color will follow the colorscheme on KDE plasma ..."
       ;;
     -d|--dest)
       DEST_DIR="${2}"

@@ -31,6 +31,7 @@ Usage: $0 [OPTION] | [COLOR VARIANTS]...
 
 OPTIONS:
   -a, --all                Install all color folder versions
+  -c, --colorscheme        Install plasma colorscheme folder version
   -d, --dest               Specify theme destination directory (Default: $HOME/.local/share/icons)
   -n, --name               Specify theme name (Default: Fluent)
   -h, --help               Show this help
@@ -95,6 +96,16 @@ safe_sed_replace() {
   shopt -u nullglob
   [ "${#files[@]}" -eq 0 ] && return 0
   sed -i "s/${from//\//\\/}/${to//\//\\/}/g" "${files[@]}"
+}
+
+# Replace ColorScheme-Highlight currentColor in-place (ignore if no match)
+safe_sed_highlight_replace() {
+  local to="$1" pattern="$2"
+  shopt -s nullglob
+  local files=( $pattern )
+  shopt -u nullglob
+  [ "${#files[@]}" -eq 0 ] && return 0
+  sed -i "/ColorScheme-Highlight/s/currentColor/${to//\//\\/}/g" "${files[@]}"
 }
 
 #==========================
@@ -255,6 +266,9 @@ install_theme() {
       for sub in apps places; do
         ensure_dir "${TMP_DIR}/scalable/${sub}"
         merge_copy "${SRC_DIR}/src/scalable/${sub}" "${TMP_DIR}/scalable/${sub}"
+        if [ "${colorscheme}" != "true" ]; then
+          safe_sed_highlight_replace "${theme_color}" "${TMP_DIR}/scalable/${sub}/*.svg"
+        fi
         safe_sed_replace "#198ee6" "${theme_color}" "${TMP_DIR}/scalable/${sub}/*.svg"
         merge_copy "${SRC_DIR}/links/scalable/${sub}" "${TMP_DIR}/scalable/${sub}"
       done
@@ -329,11 +343,16 @@ install_theme() {
 # Argument parsing
 #==========================
 NAME=""
+colorscheme="false"
 colors=()
 
 while [ $# -gt 0 ]; do
   case "$1" in
     -a|--all) colors=("${COLOR_VARIANTS[@]}") ;;
+    -c|--colorscheme)
+      colorscheme="true"
+      echo "Folder color will follow the colorscheme on KDE plasma ..."
+      ;;
     -d|--dest) [ $# -ge 2 ] || die "Missing argument for $1"; DEST_DIR="$2"; shift ;;
     -n|--name) [ $# -ge 2 ] || die "Missing argument for $1"; NAME="$2"; shift ;;
     -h|--help) usage; exit 0 ;;

@@ -7,12 +7,13 @@
 
 Usage:  `./install.sh`  **[OPTIONS...]** **[COLOR VARIANTS...]**
 
-|  OPTIONS:   |                                                                               |
-|:------------|:------------------------------------------------------------------------------|
-| -a, --all   | Install all color versions                                                    |
-| -d, --dest  | Specify theme destination directory (**Default:** _$HOME/.local/share/icons_) |
-| -n, --name  | Specify theme name (**Default:** _Fluent_)                                    |
-| -h, --help  | Show this help                                                                |
+|  OPTIONS:         |                                                                               |
+|:------------------|:------------------------------------------------------------------------------|
+| -a, --all         | Install all color versions                                                    |
+| -c, --colorscheme | Install colorscheme version for KDE plasma (folder color follow colorscheme)  |
+| -d, --dest        | Specify theme destination directory (**Default:** _$HOME/.local/share/icons_) |
+| -n, --name        | Specify theme name (**Default:** _Fluent_)                                    |
+| -h, --help        | Show this help                                                                |
 
 |  COLOR VARIANTS |                                       |
 |:----------------|:--------------------------------------|
